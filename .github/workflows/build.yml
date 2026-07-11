@@ -1,0 +1,31 @@
+name: APK Uretici
+
+on: 
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodları Çek
+        uses: actions/checkout@v4
+
+      - name: Python Kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Flet'i Yükle
+        run: pip install flet
+
+      - name: APK Derle (Büyük An!)
+        run: flet build apk
+
+      - name: APK Dosyasını İndirilebilir Yap
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sut-Otomasyonu-APK
+          path: build/apk/**/*.apk
+
+          
